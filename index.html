@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS 90-Day Roadmap | 7.5 Sprint</title>
+  <style>
+    :root {
+      --green-950: #0e3124;
+      --green-900: #174633;
+      --green-800: #236144;
+      --green-700: #2f7755;
+      --mint-500: #57e88f;
+      --mint-200: #c8f8df;
+      --ink: #151820;
+      --ink-soft: #555b65;
+      --muted: #8f949d;
+      --line: #e9ece9;
+      --canvas: #f5f6f2;
+      --paper: #ffffff;
+      --paper-warm: #fbfcf8;
+      --chip: #171b25;
+      --shadow: 0 18px 40px rgba(18, 26, 22, 0.12);
+      --soft-shadow: 0 10px 28px rgba(18, 26, 22, 0.08);
+      --radius-card: 28px;
+      --radius-panel: 22px;
+      --radius-pill: 999px;
+      --font: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .app-shell {
+      width: min(100%, 1180px);
+      margin: 0 auto;
+      background: linear-gradient(180deg, #ffffff 0%, var(--canvas) 36%, #f8f9f5 100%);
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .phone-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      align-items: center;
+      min-height: 70px;
+      padding: 10px 18px 8px;
+      border-bottom: 1px solid rgba(21, 24, 32, 0.06);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #25272b;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .icon-btn svg {
+      width: 25px;
+      height: 25px;
+      stroke-width: 2.2;
+    }
+
+    .top-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 560px;
+      padding: 62px 24px 58px;
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(circle at 17% 86%, rgba(116, 164, 105, 0.42) 0 18%, transparent 19%),
+        radial-gradient(circle at 67% 10%, rgba(255, 255, 255, 0.05) 0 18%, transparent 19%),
+        linear-gradient(145deg, var(--green-800), var(--green-950));
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 430px;
+      height: 430px;
+      left: -160px;
+      bottom: -170px;
+      background: rgba(170, 202, 122, 0.16);
+    }
+
+    .hero::after {
+      width: 520px;
+      height: 520px;
+      right: -250px;
+      top: -170px;
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(760px, 100%);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-flag {
+      display: inline-grid;
+      place-items: center;
+      width: 70px;
+      height: 70px;
+      margin-bottom: 28px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+      font-size: 38px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 8vw, 78px);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .hero-subtitle {
+      width: min(680px, 100%);
+      margin: 26px auto 0;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: clamp(19px, 3.8vw, 31px);
+      font-weight: 500;
+    }
+
+    .hero-badges {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      width: min(610px, 100%);
+      margin: 48px auto 0;
+    }
+
+    .hero-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 68px;
+      padding: 14px 20px;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: clamp(18px, 4vw, 28px);
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+
+    .hero-badge span {
+      margin-right: 8px;
+      font-size: 24px;
+    }
+
+    .tabs {
+      position: sticky;
+      top: 70px;
+      z-index: 40;
+      display: flex;
+      gap: 34px;
+      overflow-x: auto;
+      padding: 18px 20px 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 8px 18px rgba(21, 24, 32, 0.06);
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar,
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      position: relative;
+      flex: 0 0 auto;
+      color: #666b72;
+      font-size: 20px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .tab::before {
+      content: "";
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      margin-right: 16px;
+      border-radius: 50%;
+      background: #777;
+      vertical-align: 2px;
+    }
+
+    .tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -17px;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: transparent;
+    }
+
+    .tab.active {
+      color: var(--green-800);
+    }
+
+    .tab.active::before,
+    .tab.active::after {
+      background: var(--green-800);
+    }
+
+    main {
+      padding: 44px 20px 92px;
+    }
+
+    section {
+      scroll-margin-top: 148px;
+      margin: 0 auto 56px;
+      width: min(1040px, 100%);
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #6c7277;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 54px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .section-note {
+      margin: 12px 0 28px;
+      color: #656b72;
+      font-size: clamp(18px, 3.8vw, 25px);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid rgba(21, 24, 32, 0.04);
+      border-radius: var(--radius-card);
+      background: var(--paper);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .target-card {
+      padding: 24px;
+      min-height: 174px;
+    }
+
+    .target-card.big {
+      grid-column: span 2;
+      background:
+        radial-gradient(circle at 95% 15%, rgba(87, 232, 143, 0.22), transparent 28%),
+        var(--chip);
+      color: #fff;
+    }
+
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(87, 232, 143, 0.12);
+      color: var(--mint-500);
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .target-card h3 {
+      margin: 20px 0 7px;
+      font-size: 28px;
+      line-height: 1.18;
+      font-weight: 900;
+    }
+
+    .target-card p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .target-card.big p {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .band-score {
+      display: block;
+      margin-top: 20px;
+      color: var(--green-800);
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .progress-panel {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .dark-panel {
+      padding: 26px;
+      border-radius: var(--radius-card);
+      background: var(--chip);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: #aeb3bf;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .panel-top strong {
+      color: var(--mint-500);
+      font-size: 28px;
+    }
+
+    .bar {
+      height: 14px;
+      margin-top: 22px;
+      overflow: hidden;
+      border-radius: var(--radius-pill);
+      background: #2a2f3d;
+    }
+
+    .bar span {
+      display: block;
+      width: var(--value, 8%);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--mint-500), #9dffc1);
+      transition: width 240ms ease;
+    }
+
+    .checklist {
+      padding: 24px;
+    }
+
+    .checklist h3,
+    .phase-card h3,
+    .resource-card h3 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .checklist ul,
+    .phase-card ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li,
+    .phase-card li {
+      display: flex;
+      gap: 10px;
+      color: #5d626a;
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .checklist li + li,
+    .phase-card li + li {
+      margin-top: 10px;
+    }
+
+    .dot {
+      flex: 0 0 auto;
+      width: 9px;
+      height: 9px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--mint-500);
+    }
+
+    .strategy-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+    }
+
+    .strategy-hero {
+      padding: 28px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(87, 232, 143, 0.2), transparent 32%),
+        linear-gradient(150deg, var(--green-900), #10281f);
+    }
+
+    .strategy-hero .icon-square {
+      margin-bottom: 28px;
+    }
+
+    .strategy-hero h3 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.08;
+      font-weight: 900;
+    }
+
+    .strategy-hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .strategy-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .strategy-item {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 18px;
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .icon-square {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: #e9fbf1;
+      color: var(--green-800);
+      font-size: 28px;
+    }
+
+    .strategy-item h4 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .strategy-item p {
+      margin: 0;
+      color: #656b72;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .phase-card {
+      position: relative;
+      padding: 26px;
+      overflow: hidden;
+    }
+
+    .phase-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 24px;
+      bottom: 24px;
+      width: 6px;
+      border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+      background: var(--mint-500);
+    }
+
+    .phase-label {
+      color: var(--green-800);
+      font-size: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 2px 0 22px;
+      scrollbar-width: none;
+    }
+
+    .filter-chip {
+      flex: 0 0 auto;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: var(--chip);
+      color: #a9aebb;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .filter-chip.active {
+      color: var(--mint-500);
+      box-shadow: inset 0 0 0 2px rgba(87, 232, 143, 0.42);
+    }
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .study-card {
+      position: relative;
+      padding: 0;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .study-card.is-hidden {
+      display: none;
+    }
+
+    .study-card-inner {
+      padding: 22px;
+    }
+
+    .study-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .study-type {
+      display: inline-flex;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: #edf9f2;
+      color: var(--green-800);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .done-toggle {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: #eef1ec;
+      color: #a5aba5;
+      cursor: pointer;
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .study-card.done .done-toggle {
+      background: var(--mint-500);
+      color: #10311f;
+    }
+
+    .study-card h3 {
+      margin: 18px 0 8px;
+      font-size: 25px;
+      line-height: 1.18;
+      font-weight: 900;
+    }
+
+    .study-card p {
+      margin: 0;
+      color: #666b72;
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .study-detail {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 20px;
+      background: #f4f6f1;
+      color: #4f555c;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .study-card.open .study-detail {
+      display: block;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .resource-card {
+      min-height: 210px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .resource-card .emoji {
+      display: block;
+      margin-bottom: 18px;
+      font-size: 38px;
+    }
+
+    .resource-card p {
+      margin: 0;
+      color: #686e75;
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .footer-note {
+      width: min(1040px, 100%);
+      margin: 0 auto;
+      padding: 26px;
+      border-radius: var(--radius-card);
+      background: #11281f;
+      color: rgba(255, 255, 255, 0.78);
+      text-align: center;
+      font-size: 17px;
+      font-weight: 650;
+    }
+
+    .footer-note strong {
+      color: #fff;
+    }
+
+    @media (max-width: 860px) {
+      .grid,
+      .progress-panel,
+      .strategy-layout,
+      .phase-grid,
+      .study-grid,
+      .resource-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .target-card.big {
+        grid-column: span 1;
+      }
+
+      .hero {
+        min-height: 505px;
+        padding-top: 52px;
+      }
+
+      .hero-badges {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .phone-bar {
+        min-height: 64px;
+        padding-inline: 14px;
+      }
+
+      .top-title {
+        font-size: 22px;
+      }
+
+      .hero {
+        min-height: 500px;
+        padding: 44px 18px 46px;
+      }
+
+      .hero-flag {
+        width: 62px;
+        height: 62px;
+        margin-bottom: 22px;
+      }
+
+      .hero-badges {
+        margin-top: 36px;
+      }
+
+      .hero-badge {
+        min-height: 56px;
+        padding-inline: 12px;
+        font-size: 17px;
+      }
+
+      .hero-badge span {
+        margin-right: 5px;
+        font-size: 20px;
+      }
+
+      .tabs {
+        top: 64px;
+        gap: 28px;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .tab:first-child {
+        margin-left: 20px;
+      }
+
+      .tab:last-child {
+        margin-right: 20px;
+      }
+
+      main {
+        padding-inline: 18px;
+      }
+
+      .target-card,
+      .dark-panel,
+      .checklist,
+      .strategy-hero,
+      .phase-card,
+      .resource-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="phone-bar" aria-label="Page header">
+      <button class="icon-btn" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="top-title">ielts-roadmap</div>
+      <button class="icon-btn" aria-label="更多">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="5" cy="12" r="1.5"/>
+          <circle cx="12" cy="12" r="1.5"/>
+          <circle cx="19" cy="12" r="1.5"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-flag" aria-hidden="true">🎯</div>
+        <h1 id="hero-title">三个月 IELTS<br>7.5 冲刺计划</h1>
+        <p class="hero-subtitle">从 6.0-6.5 到总分 7.5 - 目标每个小分 7+，专为口语和写作弱项定制</p>
+        <div class="hero-badges" aria-label="Plan badges">
+          <div class="hero-badge"><span>📅</span>90天计划</div>
+          <div class="hero-badge"><span>🎓</span>Academic</div>
+          <div class="hero-badge"><span>🎙️</span>口写优先</div>
+          <div class="hero-badge"><span>⏱️</span>每日1-1.5h</div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Study sections">
+      <a class="tab active" href="#diagnosis">现状诊断</a>
+      <a class="tab" href="#strategy">核心策略</a>
+      <a class="tab" href="#weeks-1-4">第1-4周</a>
+      <a class="tab" href="#weeks-5-8">第5-8周</a>
+      <a class="tab" href="#weeks-9-12">第9-12周</a>
+      <a class="tab" href="#study-cards">学习卡片</a>
+      <a class="tab" href="#resources">工具资源</a>
+    </nav>
+
+    <main>
+      <section id="diagnosis">
+        <p class="eyebrow">第一步 / Baseline</p>
+        <h2>你的真实现状</h2>
+        <p class="section-note">先搞清楚自己在哪里，才知道要走多远。</p>
+        <div class="grid">
+          <article class="card target-card big">
+            <span class="metric">Overall target · 7.5</span>
+            <h3>目标不是“学很多”，而是每周稳定制造分数证据。</h3>
+            <p>每周至少一次输出复盘：录音、作文、错题、模考数据都要留下来。</p>
+          </article>
+          <article class="card target-card">
+            <span class="metric">Listening</span>
+            <h3>听力保 7.5</h3>
+            <p>精听 + 场景词 + Section 3/4 定位。</p>
+            <strong class="band-score">7+</strong>
+          </article>
+          <article class="card target-card">
+            <span class="metric">Reading</span>
+            <h3>阅读保 7.5</h3>
+            <p>题型定位、同义替换、限时节奏。</p>
+            <strong class="band-score">7+</strong>
+          </article>
+          <article class="card target-card">
+            <span class="metric">Writing</span>
+            <h3>写作冲 7</h3>
+            <p>观点库、结构、语法准确率优先。</p>
+            <strong class="band-score">7+</strong>
+          </article>
+          <article class="card target-card">
+            <span class="metric">Speaking</span>
+            <h3>口语冲 7</h3>
+            <p>录音复盘、Part 2 素材复用、流利度。</p>
+            <strong class="band-score">7+</strong>
+          </article>
+        </div>
+
+        <div class="progress-panel">
+          <div class="dark-panel">
+            <div class="panel-top">
+              <span>今日学习卡片完成度</span>
+              <strong id="progressText">0 / 8</strong>
+            </div>
+            <div class="bar" aria-label="Study card progress">
+              <span id="progressBar" style="--value: 0%"></span>
+            </div>
+          </div>
+          <div class="card checklist">
+            <h3>每日最低动作</h3>
+            <ul>
+              <li><span class="dot"></span><span>20min 输入：听力精听或阅读错题。</span></li>
+              <li><span class="dot"></span><span>35min 输出：口语录音或写作提纲。</span></li>
+              <li><span class="dot"></span><span>15min 复盘：只记录一个最常犯错误。</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="strategy">
+        <p class="eyebrow">第二步 / Core Strategy</p>
+        <h2>核心策略</h2>
+        <p class="section-note">每天时间有限，所以所有练习都要能直接服务小分 7+。</p>
+        <div class="strategy-layout">
+          <article class="card strategy-hero">
+            <div class="icon-square">💪</div>
+            <h3>口语和写作是主线，听读是提分底盘。</h3>
+            <p>不追求每天四科平均用力。输出项用高频小闭环推进，输入项用错题和题型稳定分数。</p>
+          </article>
+          <div class="strategy-list">
+            <article class="strategy-item">
+              <div class="icon-square">🎙️</div>
+              <div>
+                <h4>Speaking loop</h4>
+                <p>每周 3 次录音，按 Fluency、Vocabulary、Grammar、Pronunciation 四栏复盘。</p>
+              </div>
+            </article>
+            <article class="strategy-item">
+              <div class="icon-square">✍️</div>
+              <div>
+                <h4>Writing loop</h4>
+                <p>先提纲再成文，Task 2 观点库每周只打透 2 个主题。</p>
+              </div>
+            </article>
+            <article class="strategy-item">
+              <div class="icon-square">🎧</div>
+              <div>
+                <h4>Input support</h4>
+                <p>听力和阅读不盲刷，用错题类型决定下一次训练内容。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="weeks-1-4">
+        <p class="eyebrow">第1-4周 / Foundation</p>
+        <h2>先把基础打稳</h2>
+        <p class="section-note">目标：知道弱点在哪里，并建立能持续 90 天的训练节奏。</p>
+        <div class="phase-grid">
+          <article class="card phase-card">
+            <span class="phase-label">Week 1</span>
+            <h3>诊断周</h3>
+            <ul>
+              <li><span class="dot"></span><span>做一次完整听读诊断，记录题型错因。</span></li>
+              <li><span class="dot"></span><span>写 1 篇 Task 2，只看结构和语法错误。</span></li>
+              <li><span class="dot"></span><span>录 3 段 Part 1，建立口语问题清单。</span></li>
+            </ul>
+          </article>
+          <article class="card phase-card">
+            <span class="phase-label">Week 2</span>
+            <h3>语法和错误银行</h3>
+            <ul>
+              <li><span class="dot"></span><span>整理 20 个高频语法错误和替代表达。</span></li>
+              <li><span class="dot"></span><span>Task 1 学会 4 类图表开头和总览。</span></li>
+              <li><span class="dot"></span><span>Part 2 准备 6 个可复用素材。</span></li>
+            </ul>
+          </article>
+          <article class="card phase-card">
+            <span class="phase-label">Week 3</span>
+            <h3>题型定位</h3>
+            <ul>
+              <li><span class="dot"></span><span>听力重点做 Section 3/4 定位和改写。</span></li>
+              <li><span class="dot"></span><span>阅读集中练 T/F/NG 与 matching。</span></li>
+              <li><span class="dot"></span><span>Task 2 每天 1 个观点提纲，不急着全文。</span></li>
+            </ul>
+          </article>
+          <article class="card phase-card">
+            <span class="phase-label">Week 4</span>
+            <h3>第一次小模考</h3>
+            <ul>
+              <li><span class="dot"></span><span>周末完成听力或阅读一整套限时。</span></li>
+              <li><span class="dot"></span><span>写 1 篇 Task 1 + 1 篇 Task 2。</span></li>
+              <li><span class="dot"></span><span>录一次 Speaking Part 2 + Part 3 连续回答。</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="weeks-5-8">
+        <p class="eyebrow">第5-8周 / Upgrade</p>
+        <h2>进入提分主战场</h2>
+        <p class="section-note">目标：输出质量明显变稳，听读开始限时拿分。</p>
+        <div class="phase-grid">
+          <article class="card phase-card">
+            <span class="phase-label">Week 5</span>
+            <h3>写作结构升级</h3>
+            <ul>
+              <li><span class="dot"></span><span>Task 2 固定四段结构，练 2 个主题。</span></li>
+              <li><span class="dot"></span><span>Task 1 强化 overview，不堆细节。</span></li>
+              <li><span class="dot"></span><span>口语 Part 2 每次限定 1 分钟准备。</span></li>
+            </ul>
+          </article>
+          <article class="card phase-card">
+            <span class="phase-label">Week 6</span>
+            <h3>流利度和准确率</h3>
+            <ul>
+              <li><span class="dot"></span><span>口语录音后只改 3 个最影响分数的问题。</span></li>
+              <li><span class="dot"></span><span>听力每天 1 段 shadowing，提高反应速度。</span></li>
+              <li><span class="dot"></span><span>阅读每篇保留错题定位证据。</span></li>
+            </ul>
+          </article>
+          <article class="card phase-card">
+            <span class="phase-label">Week 7</span>
+            <h3>限时输出</h3>
+            <ul>
+              <li><span class="dot"></span><span>Task 2 限时 40 分钟写完整文。</span></li>
+              <li><span class="dot"></span><span>Speaking 做 2 次完整 mock。</span></li>
+              <li><span class="dot"></span><span>听读各做半套限时，复盘时间不少于做题时间。</span></li>
+            </ul>
+          </article>
+          <article class="card phase-card">
+            <span class="phase-label">Week 8</span>
+            <h3>第二次小模考</h3>
+            <ul>
+              <li><span class="dot"></span><span>做一次听读完整计时，确认是否稳定 7+。</span></li>
+              <li><span class="dot"></span><span>写作选最弱题型集中补。</span></li>
+              <li><span class="dot"></span><span>口语整理 12 个万能素材迁移场景。</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="weeks-9-12">
+        <p class="eyebrow">第9-12周 / Exam Sprint</p>
+        <h2>把分数稳定下来</h2>
+        <p class="section-note">目标：不靠状态爆发，而是让 7+ 成为默认表现。</p>
+        <div class="phase-grid">
+          <article class="card phase-card">
+            <span class="phase-label">Week 9</span>
+            <h3>全科模考启动</h3>
+            <ul>
+              <li><span class="dot"></span><span>完成 1 次完整听读写模拟。</span></li>
+              <li><span class="dot"></span><span>找出口写最低分风险点。</span></li>
+              <li><span class="dot"></span><span>把错题按“词汇、定位、逻辑、语法”分类。</span></li>
+            </ul>
+          </article>
+          <article class="card phase-card">
+            <span class="phase-label">Week 10</span>
+            <h3>弱项救援</h3>
+            <ul>
+              <li><span class="dot"></span><span>写作只修最拖分的 2 个问题。</span></li>
+              <li><span class="dot"></span><span>口语 Part 3 强化解释、例子、让步。</span></li>
+              <li><span class="dot"></span><span>听读维持手感，不新增复杂方法。</span></li>
+            </ul>
+          </article>
+          <article class="card phase-card">
+            <span class="phase-label">Week 11</span>
+            <h3>考前稳定</h3>
+            <ul>
+              <li><span class="dot"></span><span>做最后 1 次完整模拟，固定考试节奏。</span></li>
+              <li><span class="dot"></span><span>复盘所有作文开头、overview、观点句。</span></li>
+              <li><span class="dot"></span><span>口语只练熟悉素材，避免临时扩库。</span></li>
+            </ul>
+          </article>
+          <article class="card phase-card">
+            <span class="phase-label">Week 12</span>
+            <h3>考试周</h3>
+            <ul>
+              <li><span class="dot"></span><span>每天 30-45 分钟轻量保持，不熬夜。</span></li>
+              <li><span class="dot"></span><span>复习错误银行和高频表达。</span></li>
+              <li><span class="dot"></span><span>考前一天只看模板、流程和注意事项。</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="study-cards">
+        <p class="eyebrow">学习卡片 / Daily Cards</p>
+        <h2>今天只需要完成这些</h2>
+        <p class="section-note">点卡片展开任务，点右侧对勾标记已掌握，刷新后也会保留。</p>
+        <div class="chip-row" role="list" aria-label="Study card filters">
+          <button class="filter-chip active" data-filter="all">全部任务</button>
+          <button class="filter-chip" data-filter="speaking">🎙️ 口语</button>
+          <button class="filter-chip" data-filter="writing">✍️ 写作</button>
+          <button class="filter-chip" data-filter="listening">🎧 听力</button>
+          <button class="filter-chip" data-filter="reading">📖 阅读</button>
+        </div>
+        <div class="study-grid" id="studyGrid">
+          <article class="card study-card" data-id="speaking-p1" data-type="speaking">
+            <div class="study-card-inner">
+              <div class="study-head">
+                <span class="study-type">Speaking Part 1</span>
+                <button class="done-toggle" aria-label="标记 Speaking Part 1 完成">✓</button>
+              </div>
+              <h3>录 3 个日常题</h3>
+              <p>Work, hometown, daily routine. 每题 25-35 秒。</p>
+              <div class="study-detail">流程：先自然回答一遍，再重录一遍。复盘只看 3 点：有没有停顿太久、动词时态是否准确、是否有具体例子。</div>
+            </div>
+          </article>
+          <article class="card study-card" data-id="writing-outline" data-type="writing">
+            <div class="study-card-inner">
+              <div class="study-head">
+                <span class="study-type">Writing Task 2</span>
+                <button class="done-toggle" aria-label="标记 Writing Task 2 完成">✓</button>
+              </div>
+              <h3>写 1 个观点提纲</h3>
+              <p>Topic: education, technology, environment, work.</p>
+              <div class="study-detail">必须包含：立场句、两个主体段 topic sentence、每段一个例子、一个让步句。今天不追求全文，先让逻辑稳定。</div>
+            </div>
+          </article>
+          <article class="card study-card" data-id="listening-shadow" data-type="listening">
+            <div class="study-card-inner">
+              <div class="study-head">
+                <span class="study-type">Listening</span>
+                <button class="done-toggle" aria-label="标记 Listening 完成">✓</button>
+              </div>
+              <h3>精听 10 分钟</h3>
+              <p>选 Section 3/4，抓同义替换和答案前信号。</p>
+              <div class="study-detail">步骤：第一遍做题，第二遍看原文划定位词，第三遍跟读 3 句。只摘 5 个真正影响答案的表达。</div>
+            </div>
+          </article>
+          <article class="card study-card" data-id="reading-error" data-type="reading">
+            <div class="study-card-inner">
+              <div class="study-head">
+                <span class="study-type">Reading</span>
+                <button class="done-toggle" aria-label="标记 Reading 完成">✓</button>
+              </div>
+              <h3>复盘 5 道错题</h3>
+              <p>不要只写答案，写清楚“为什么当时会错”。</p>
+              <div class="study-detail">错题格式：题型、原文定位句、同义替换、错因、下次提醒。T/F/NG 题尤其要写出判断边界。</div>
+            </div>
+          </article>
+          <article class="card study-card" data-id="speaking-p2" data-type="speaking">
+            <div class="study-card-inner">
+              <div class="study-head">
+                <span class="study-type">Speaking Part 2</span>
+                <button class="done-toggle" aria-label="标记 Speaking Part 2 完成">✓</button>
+              </div>
+              <h3>1 分钟准备 + 2 分钟输出</h3>
+              <p>Describe a person, place, object, or experience.</p>
+              <div class="study-detail">用同一个素材迁移到 2 个题目。比如“一次学习经历”可以迁移到 challenge、achievement、advice。</div>
+            </div>
+          </article>
+          <article class="card study-card" data-id="writing-task1" data-type="writing">
+            <div class="study-card-inner">
+              <div class="study-head">
+                <span class="study-type">Writing Task 1</span>
+                <button class="done-toggle" aria-label="标记 Writing Task 1 完成">✓</button>
+              </div>
+              <h3>写 overview 两句</h3>
+              <p>Line, bar, map, process. 只练总览，不堆数据。</p>
+              <div class="study-detail">检查：有没有说最高/最低、总体趋势、显著对比。避免机械写 every detail，这是 Task 1 常见拖分点。</div>
+            </div>
+          </article>
+          <article class="card study-card" data-id="speaking-p3" data-type="speaking">
+            <div class="study-card-inner">
+              <div class="study-head">
+                <span class="study-type">Speaking Part 3</span>
+                <button class="done-toggle" aria-label="标记 Speaking Part 3 完成">✓</button>
+              </div>
+              <h3>练 2 个追问</h3>
+              <p>Answer with claim, reason, example, contrast.</p>
+              <div class="study-detail">模板：I think... mainly because... For example... That said... 目标不是背句子，而是让回答听起来有层次。</div>
+            </div>
+          </article>
+          <article class="card study-card" data-id="error-bank" data-type="writing">
+            <div class="study-card-inner">
+              <div class="study-head">
+                <span class="study-type">Error Bank</span>
+                <button class="done-toggle" aria-label="标记 Error Bank 完成">✓</button>
+              </div>
+              <h3>更新错误银行</h3>
+              <p>今天只记录一个最值得改的错误。</p>
+              <div class="study-detail">推荐表头：错误原句、正确版本、错误类型、下次提醒。每周日只复盘前 10 个最高频错误。</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="resources">
+        <p class="eyebrow">工具资源 / Toolkit</p>
+        <h2>少而准的资源</h2>
+        <p class="section-note">不要囤资料。每个工具都必须进入你的训练闭环。</p>
+        <div class="resource-grid">
+          <article class="card resource-card">
+            <span class="emoji">📘</span>
+            <h3>Cambridge IELTS</h3>
+            <p>主力真题来源，用来做限时训练和错题复盘。</p>
+          </article>
+          <article class="card resource-card">
+            <span class="emoji">✍️</span>
+            <h3>IELTS Liz / Simon</h3>
+            <p>学习 Task 1/2 的结构逻辑，不盲背高级词。</p>
+          </article>
+          <article class="card resource-card">
+            <span class="emoji">🃏</span>
+            <h3>Anki 错误卡</h3>
+            <p>只收录错题词、替换表达、口写语法错误。</p>
+          </article>
+          <article class="card resource-card">
+            <span class="emoji">🤖</span>
+            <h3>ChatGPT / Claude</h3>
+            <p>模拟口语考官、批改作文提纲、生成追问。</p>
+          </article>
+          <article class="card resource-card">
+            <span class="emoji">🎧</span>
+            <h3>E2 IELTS</h3>
+            <p>适合用来补题型方法和考前策略。</p>
+          </article>
+          <article class="card resource-card">
+            <span class="emoji">📻</span>
+            <h3>BBC / TED-Ed</h3>
+            <p>作为泛听输入，保持英语反应速度。</p>
+          </article>
+          <article class="card resource-card">
+            <span class="emoji">🗂️</span>
+            <h3>观点库</h3>
+            <p>按教育、科技、环境、工作、社会分类。</p>
+          </article>
+          <article class="card resource-card">
+            <span class="emoji">✅</span>
+            <h3>周复盘表</h3>
+            <p>每周只问：哪项最接近 7？哪项最危险？</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        <strong>记住：</strong>每天 1 小时也能进步，但前提是每次练习都留下证据。录音、提纲、错题、复盘，就是你冲 7.5 的四个抓手。
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ielts-roadmap-done-cards";
+    const cards = Array.from(document.querySelectorAll(".study-card"));
+    const filters = Array.from(document.querySelectorAll(".filter-chip"));
+    const tabs = Array.from(document.querySelectorAll(".tab"));
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+
+    const readDone = () => {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+      } catch {
+        return new Set();
+      }
+    };
+
+    const writeDone = (done) => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(done)));
+    };
+
+    let doneCards = readDone();
+
+    function updateProgress() {
+      cards.forEach((card) => {
+        card.classList.toggle("done", doneCards.has(card.dataset.id));
+      });
+      const count = doneCards.size;
+      const percent = cards.length ? Math.round((count / cards.length) * 100) : 0;
+      progressText.textContent = `${count} / ${cards.length}`;
+      progressBar.style.setProperty("--value", `${percent}%`);
+    }
+
+    cards.forEach((card) => {
+      const toggle = card.querySelector(".done-toggle");
+      card.addEventListener("click", () => {
+        card.classList.toggle("open");
+      });
+      toggle.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const id = card.dataset.id;
+        if (doneCards.has(id)) {
+          doneCards.delete(id);
+        } else {
+          doneCards.add(id);
+        }
+        writeDone(doneCards);
+        updateProgress();
+      });
+    });
+
+    filters.forEach((filter) => {
+      filter.addEventListener("click", () => {
+        const type = filter.dataset.filter;
+        filters.forEach((item) => item.classList.toggle("active", item === filter));
+        cards.forEach((card) => {
+          card.classList.toggle("is-hidden", type !== "all" && card.dataset.type !== type);
+        });
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      tabs.forEach((tab) => {
+        tab.classList.toggle("active", tab.getAttribute("href") === `#${visible.target.id}`);
+      });
+    }, {
+      rootMargin: "-25% 0px -55% 0px",
+      threshold: [0.1, 0.35, 0.6]
+    });
+
+    document.querySelectorAll("main section").forEach((section) => observer.observe(section));
+    updateProgress();
+  </script>
+</body>
+</html>
